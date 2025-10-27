@@ -4,7 +4,7 @@
 $db = new PDO("mysql:host=localhost;dbname=project", "root");
 
 // Fetch only Intel products
-$stmt = $db->prepare("SELECT * FROM product WHERE model = 'INTEL' ORDER BY id DESC");
+$stmt = $db->prepare("SELECT product.*, model.model_name FROM project.product left join model ON product.model_id = model.id WHERE model_id = 1 ORDER BY id DESC");
 $stmt->execute();
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -70,7 +70,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <?php endif; ?>
                         <div class="card-body text-center">
                             <h5 class="fw-bold mb-2"><?= htmlspecialchars($product['title']) ?></h5>
-                            <p class="mb-2">Model: <?= htmlspecialchars($product['model']) ?></p>
+                            <p class="mb-2">Model: <?= htmlspecialchars($product['model_name']) ?></p>
                             <p class="mb-2 fw-bold">From <span style="color:#009fe3;">$<?= htmlspecialchars($product['price']) ?></span></p>
                             <a href="buying.php?id=<?= $product['id'] ?>" class="btn btn-outline-dark rounded-pill px-4">BUY NOW &gt;</a>
                         </div>

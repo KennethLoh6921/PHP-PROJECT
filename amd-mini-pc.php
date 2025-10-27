@@ -3,7 +3,7 @@
 $db = new PDO("mysql:host=localhost;dbname=project", "root");
 
 // Fetch all AMD products
-$query = "SELECT * FROM product WHERE model = 'AMD' ORDER BY id DESC";
+$query = "SELECT product.*, model.model_name FROM project.product left join model ON product.model_id = model.id WHERE model_id = 2 ORDER BY id DESC";
 $statement = $db->prepare($query);
 $statement->execute();
 $products = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -49,6 +49,7 @@ $products = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <img src="<?= htmlspecialchars($product['image_url']) ?>" class="card-img-top rounded-4" alt="<?= htmlspecialchars($product['title']) ?>">
                         <div class="card-body text-center">
                             <h5 class="fw-bold mb-2"><?= htmlspecialchars($product['title']) ?></h5>
+                            <p class="mb-2">Model: <?= htmlspecialchars($product['model_name']) ?></p>
                             <p class="mb-2"><?= htmlspecialchars($product['description']) ?></p>
                             <p class="mb-2 fw-bold">From <span style="color:#009fe3;">$<?= htmlspecialchars($product['price']) ?></span></p>
                             <a href="buying.php?id=<?= $product['id'] ?>" class="btn btn-outline-dark rounded-pill px-4">BUY NOW &gt;</a>

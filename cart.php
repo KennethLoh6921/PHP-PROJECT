@@ -17,7 +17,7 @@ if (empty($_SESSION['cart'])) {
 // Get product details
 $ids = array_keys($_SESSION['cart']);
 $placeholders = implode(',', array_fill(0, count($ids), '?'));
-$stmt = $db->prepare("SELECT * FROM product WHERE id IN ($placeholders)");
+$stmt = $db->prepare("SELECT product.*, model.model_name FROM project.product left join model ON product.model_id = model.id WHERE product.id IN ($placeholders)");
 $stmt->execute($ids);
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -52,7 +52,7 @@ $total = 0;
                             <?= htmlspecialchars($product['title']) ?>
                         </div>
                     </td>
-                    <td><?= htmlspecialchars($product['model']) ?></td>
+                    <td><?= htmlspecialchars($product['model_name']) ?></td>
                     <td>$<?= number_format($product['price'], 2) ?></td>
                     <td><?= $qty ?></td>
                     <td>$<?= number_format($subtotal, 2) ?></td>

@@ -1,6 +1,10 @@
 <?php require 'header.php'; ?>
 <?php
 $db = new PDO("mysql:host=localhost;dbname=project", "root");
+$query = "SELECT * FROM model";
+$statement = $db->prepare($query);
+$statement->execute();
+$models = $statement->fetchAll(PDO::FETCH_ASSOC);
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 $product = null;
 
@@ -27,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $description = $_POST["description"];
 
     $update = "UPDATE product 
-               SET title = :title, model = :model, price = :price, stock = :stock, 
+               SET title = :title, model_id = :model, price = :price, stock = :stock, 
                    image_url = :image_url, description = :description 
                WHERE id = :id";
 
@@ -67,8 +71,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <label for="model" class="form-label">Model <span class="text-danger">*</span></label>
                     <select class="form-control rounded-pill" id="model" name="model" required>
                         <option value="">Select Model</option>
-                        <option value="INTEL" <?= ($product['model'] == 'INTEL') ? 'selected' : '' ?>>INTEL</option>
-                        <option value="AMD" <?= ($product['model'] == 'AMD') ? 'selected' : '' ?>>AMD</option>
+                        <?php foreach ($models as $model): ?>
+                            <option value="<?= htmlspecialchars($model['id']) ?>"><?= htmlspecialchars($model['model_name']) ?></option>
+                      <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="mb-3">

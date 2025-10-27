@@ -1,12 +1,19 @@
 <?php require 'header.php'; ?>
 <?php
+
+$db = new PDO("mysql:host=localhost;dbname=project", "root");
+$query = "SELECT * FROM model";
+$statement = $db->prepare($query);
+$statement->execute();
+$models = $statement->fetchAll(PDO::FETCH_ASSOC);
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $title = $_POST["title"];
     $model = isset($_POST["model"]) ? $_POST["model"] : '';
     $price = $_POST["price"];
     $stock = $_POST["stock"];
     $image_url = $_POST["image_url"];
-    $description = $_POST["description"]; // ✅ new
+    $description = $_POST["description"];
 
     if ($model == '') {
         echo "<h5 class='text-danger text-center'>Please select a model.</h5>";
@@ -47,8 +54,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <label for="model" class="form-label">Model <span class="text-danger">*</span></label>
                     <select class="form-control rounded-pill" id="model" name="model" required>
                         <option value="">Select Model</option>
-                        <option value="INTEL">INTEL</option>
-                        <option value="AMD">AMD</option>
+                        <!-- <option value="INTEL">INTEL</option>
+                        <option value="AMD">AMD</option> -->
+                        <?php foreach ($models as $model): ?>
+                            <option value="<?= htmlspecialchars($model['id']) ?>"><?= htmlspecialchars($model['model_name']) ?></option>
+                      <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="mb-3">

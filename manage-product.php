@@ -3,11 +3,11 @@
 $db = new PDO("mysql:host=localhost;dbname=project", "root");
 
 // Fetch all products
-$query = "SELECT * FROM product ORDER BY id DESC";
+$query = "SELECT product.*, model.model_name FROM project.product left join model ON product.model_id = model.id ORDER BY id DESC";
 $statement = $db->prepare($query);
 $statement->execute();
 $products = $statement->fetchAll(PDO::FETCH_ASSOC);
-?>
+?>  
 
 <div class="container my-5">
     <h2 class="fw-bold mb-4 text-center">Manage Products</h2>
@@ -42,7 +42,7 @@ $products = $statement->fetchAll(PDO::FETCH_ASSOC);
                         <tr>
                             <td><?= htmlspecialchars($product['id']) ?></td>
                             <td><?= htmlspecialchars($product['title']) ?></td>
-                            <td><?= htmlspecialchars($product['model']) ?></td>
+                            <td><?= htmlspecialchars($product['model_name']) ?></td>
                             <td>$<?= htmlspecialchars($product['price']) ?></td>
                             <td><?= htmlspecialchars($product['stock']) ?></td>
                             <td>
